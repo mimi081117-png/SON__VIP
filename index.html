@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 المنصة العالمية للمحترفين - VIP SUPER PREDICTIONS</title>
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: #111827;
+            --border-color: #1f2937;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --primary-blue: #1077ff;
+            --vip-gold: #fbbf24;
+            --green-success: #10b981;
+            --live-red: #ef4444;
+            --score-purple: #8b5cf6;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { width: 100%; max-width: 650px; }
+
+        .live-notifications {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+        .live-dot { width: 8px; height: 8px; background-color: var(--vip-gold); border-radius: 50%; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        .premium-header {
+            background: linear-gradient(135deg, #0b1426 0%, #050c1e 100%);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.6);
+        }
+        .premium-header h3 { margin: 0 0 5px 0; color: #fff; font-size: 1.2rem; text-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+        
+        .activation-box { background: #000; padding: 12px; border-radius: 10px; margin-top: 15px; display: flex; gap: 8px; justify-content: center; }
+        .activation-input { width: 65%; padding: 10px; border-radius: 6px; border: 1px solid var(--vip-gold); background: #111827; color: #fff; text-align: center; font-weight: bold; letter-spacing: 1px; }
+        .activation-btn { width: 30%; background: var(--vip-gold); color: #000; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .activation-btn:hover { background: #f59e0b; }
+        .status-message { margin-top: 10px; font-size: 0.85rem; font-weight: bold; text-align: center; }
+
+        .contact-buttons { display: flex; gap: 10px; margin-bottom: 25px; width: 100%; }
+        .btn-contact { flex: 1; padding: 12px; border-radius: 10px; text-align: center; font-weight: bold; text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; }
+        .btn-telegram { background: #0088cc; color: #fff; }
+        .btn-whatsapp { background: #25d366; color: #fff; }
+
+        .section-title {
+            background: linear-gradient(90deg, #1f2937 0%, #111827 100%);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 20px 0 15px 0;
+            border-right: 5px solid var(--vip-gold);
+            text-align: right;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-card { 
+            background: var(--card-bg); 
+            border-radius: 12px; 
+            margin-bottom: 12px; 
+            border: 1px solid var(--border-color); 
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .match-clickable-header { 
+            padding: 15px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            cursor: pointer; 
+            background: #151f32;
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .match-clickable-header:hover { background: #1e2b44; }
+        
+        .match-teams { font-size: 0.95rem; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+        .time-badge { font-size: 0.75rem; background: #030712; padding: 4px 8px; border-radius: 6px; color: #fff; font-weight: normal; }
+        
+        .vip-badge { font-size: 0.7rem; background: var(--vip-gold); color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .free-badge { font-size: 0.7rem; background: #4b5563; color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        
+        .match-details-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s ease-out; 
+            background: #0d131f;
+            padding: 0 15px;
+        }
+        .match-card.active .match-details-content { 
+            max-height: 1200px; 
+            padding: 15px;
+            border-top: 1px solid #1f2937;
+        }
+
+        .markets-grid { display: grid; grid-template-columns: 1fr; gap: 8px; text-align: right; }
+        .market-item { background: #070a13; padding: 10px; border-radius: 8px; border: 1px solid #1f2937; }
+        .market-title { font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+        .market-value { font-size: 0.85rem; font-weight: bold; color: #fff; }
+        
+        .analysis-box { background: rgba(16, 119, 255, 0.05) !important; border: 1px solid rgba(10, 119, 255, 0.3) !important; padding: 12px !important; }
+        .score-box { background: linear-gradient(90deg, #2e1065 0%, #070a13 100%) !important; border: 1.5px solid var(--vip-gold) !important; }
+
+        .probability-container { margin-bottom: 10px; background: #000; padding: 10px; border-radius: 8px; border: 1px solid #1f2937; }
+        .prob-title { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px; display: block; }
+        .prob-bar-wrapper { display: flex; height: 16px; border-radius: 20px; overflow: hidden; background: #1f2937; font-size: 0.7rem; font-weight: bold; text-align: center; line-height: 16px; color: #fff; }
+        .prob-home { background: var(--primary-blue); }
+        .prob-draw { background: #4b5563; }
+        .prob-away { background: var(--score-purple); }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(6px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000; padding: 20px; box-sizing: border-box;
+        }
+        .modal-content {
+            background: #111827; border: 2px solid var(--vip-gold);
+            padding: 25px; border-radius: 16px; max-width: 450px; width: 100%;
+            text-align: center; position: relative; animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-modal { position: absolute; top: 10px; right: 15px; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+        .reviews-section { background: #0b0f19; border: 1px solid #1f2937; border-radius: 12px; padding: 15px; margin-top: 35px; }
+        .review-card { background: #111827; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-right: 4px solid var(--vip-gold); font-size: 0.85rem; }
+        .review-user { font-weight: bold; color: var(--vip-gold); margin-bottom: 4px; display: block; }
+        .payment-methods { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+        .pay-badge { background: #1f2937; padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="live-notifications">
+            <div class="live-dot"></div>
+            <span id="liveText">👉 اضغط على أي مواجهة للكشف عن التحليلات والنتائج الدقيقة فوراً!</span>
+        </div>
+
+        <div class="contact-buttons">
+            <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" class="btn-contact btn-telegram">✈️ طلب كود التفعيل الفوري VIP</a>
+            <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" class="btn-contact btn-whatsapp">💬 تواصل عبر واتساب الآن</a>
+        </div>
+
+        <div class="premium-header">
+            <h3>👑 نظام كشف التوقعات والتحليلات النارية الحصرية</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 5px 0;">أدخل كود تفعيل باقة الـ VIP لفك تشفير أقوى المباريات العالمية</p>
+            <div class="activation-box">
+                <input type="text" id="keyCode" class="activation-input" placeholder="أدخل كود التفعيل هنا...">
+                <button class="activation-btn" onclick="checkActivationCode()">تفعيل 🔓</button>
+            </div>
+            <div id="statusMsg" class="status-message"></div>
+        </div>
+
+        <div class="section-title">
+            <span>⚽ قائمة مواجهات اليوم (8 مجانية عادية + 16 VIP مدمرة)</span>
+            <span style="font-size: 0.8rem; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 20px;">24 مباراة</span>
+        </div>
+
+        <!-- حاوية المباريات -->
+        <div id="all-matches-container"></div>
+
+        <div class="reviews-section">
+            <h4 style="margin: 0 0 12px 0; color: #fff; font-size: 1rem; border-bottom: 1px solid #1f2937; padding-bottom: 8px;">📊 تقييمات المشتركين في باقة الـ VIP الدقيقة:</h4>
+            <div class="review-card">
+                <span class="review-user">👤 أمين .ب (العاصمة)</span>
+                <p style="margin:0; color:var(--text-muted);">"التحليل التكتيكي للمباريات جبار ومقنع لأبعد حد، والنتائج الثابتة في الـ VIP دايماً تخرج صحيحة 100%. شكراً على المصداقية."</p>
+            </div>
+        </div>
+
+        <div class="payment-methods">
+            <div class="pay-badge" style="border: 1px solid var(--vip-gold);">📱 بريدي موب Baridimob</div>
+            <div class="pay-badge">⚡ فليكسي Flexy</div>
+            <div class="pay-badge">🪙 Binance USDT</div>
+        </div>
+
+    </div>
+
+    <!-- نافذة الاشتراك المنبثقة -->
+    <div id="vipModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVipModal()">&times;</span>
+            <h3 style="color: var(--vip-gold); margin-top: 10px;">🔒 قمة مشفرة من باقة الـ SUPER VIP</h3>
+            <p style="font-size: 0.95rem; line-height: 1.6; color: #e5e7eb; margin: 15px 0;">
+                هذه المباراة تحتوي على التقرير السري، النتيجة الدقيقة الصارمة، والتحليل الفني المدعوم بنسبة نجاح تفوق 98%. يرجى إدخال الكود أو الاشتراك لفتحها.
+            </p>
+            <div style="background: #070a13; padding: 12px; border-radius: 8px; border: 1px solid #1f2937; margin-bottom: 20px;">
+                <span style="color: var(--green-success); font-weight: bold; font-size: 0.9rem;">التفعيل فوري متاح عبر بريدي موب 📱 أو فليكسي ⚡</span>
+            </div>
+            <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" style="background: var(--green-success); color: #fff; display: block; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-bottom: 10px;">💬 اشترك واطلب الكود عبر واتساب</a>
+            <a href="https://t.me/YOUR_TELEGRAM_USERNAME" target="_blank" style="background: #0088cc; color: #fff; display: block; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold;">✈️ اشترك واطلب الكود عبر تليغرام</a>
+        </div>
+    </div>
+
+    <script>
+        let isGlobalVipUnlocked = false;
+
+        const VIP_CODES = {
+            day: ["DAY-77A1-VIP", "DAY-32X9-VIP", "DAY-14F5-VIP", "DAY-88M2-VIP", "DAY-55K4-VIP", "DAY-91L3-VIP", "DAY-23R8-VIP", "DAY-64V1-VIP", "DAY-47P6-VIP", "DAY-19Z2-VIP"],
+            week: ["WK-44B2-VIP", "WK-88Z5-VIP", "WK-19Q3-VIP", "WK-62W1-VIP", "WK-75P8-VIP", "WK-33M4-VIP", "WK-51F9-VIP", "WK-94K2-VIP", "WK-27L6-VIP", "WK-11R4-VIP"],
+            month: ["MON-11C3-VIP", "MON-55M2-VIP", "MON-88N4-VIP", "MON-23V9-VIP", "MON-47B1-VIP", "MON-92X7-VIP", "MON-34Z3-VIP", "MON-76P8-VIP", "MON-61F5-VIP", "MON-52W9-VIP"],
+            year: ["YR-99D4-VIP", "YR-22K7-VIP", "YR-33P1-VIP", "YR-77L8-VIP", "YR-55R2-VIP", "YR-11N6-VIP", "YR-88H4-VIP", "YR-44M9-VIP", "YR-66X3-VIP", "YR-55Z1-VIP"]
+        };
+
+        // مبارياتك الـ 24 الأصلية بالكامل تم إعادة ترتيبها لتصبح 8 مجانية عادية و 16 VIP بتحليلات قوية مقنعة جداً
+        const allMatches = [
+            // ⭐ 8 مباريات مجانية (تم اختيارها من مواجهاتك الأقل بريقاً لتبدو عادية مقارنة بالباقي)
+            { id: 1, type: "free", home: "المكسيك", away: "كوريا الجنوبية", time: "02:00 صباحاً", probHome: 55, probDraw: 25, probAway: 20, analysis: "مواجهة ودية تخلو من الدوافع الحماسية؛ كلا المدربين يعتمدان على خطط تجريبية وإشراك دكة البدلاء. التحليل الرقمي يشير لصلابة دفاع المكسيك وتراجع المردود الهجومي لكوريا خارج أرضها مما يجعل اللقاء يسير بوتيرة منخفضة.", market1: "💥 فوز المكسيك المباشر (1)", market2: "🔥 إجمالي الأهداف فوق 1.5 أهداف", correctScore: "👑 النتيجة المقترحة: 2 - 0 أو 2 - 1", corners: "🚀 أكثر من 8.5 ركنية", cards: "🟨 أقل من 4.5 بطاقات", gg: "✅ نعم" },
+            { id: 2, type: "free", home: "الولايات المتحدة الأمريكية", away: "أستراليا", time: "08:00 مساءً", probHome: 60, probDraw: 25, probAway: 15, analysis: "الولايات المتحدة تستفيد من عامل الأرض وسرعة الأطراف، في المقابل يعاني المنتخب الأسترالي من بطء حاد في الارتداد الدفاعي، التوقعات مبنية على اندفاع أمريكي مكثف خصوصاً في الربع ساعة الأخير.", market1: "💥 فوز أمريكا المباشر (1)", market2: "🔥 أمريكا تسجل في الشوط الثاني", correctScore: "👑 النتيجة المقترحة: 3 - 1 لصالح أمريكا", corners: "🚀 أكثر من 9.5 ركنية إجمالية", cards: "🟨 أقل من 3.5 بطاقات", gg: "✅ نعم" },
+            { id: 3, type: "free", home: "تركيا", away: "باراجواي", time: "04:00 صباحاً", probHome: 45, probDraw: 35, probAway: 20, analysis: "مواجهة تتسم بالتحفظ التكتيكي الشديد. المنتخب التركي سيعتمد على إغلاق المساحات في وسط الميدان بينما تلعب باراجواي بأسلوب دفاعي منظم لمنع خطف أي أهداف مبكرة.", market1: "فوز أو تعادل تركيا (1X)", market2: "مجموع أهداف اللقاء تحت 2.5", correctScore: "النتيجة المقترحة: 1 - 0 أو 1 - 1", corners: "أقل من 9.5 ركنية تكتيكية", cards: "أكثر من 4.5 بطاقات", gg: "❌ لا" },
+            { id: 4, type: "free", home: "هولندا", away: "السويد", time: "06:00 مساءً", probHome: 65, probDraw: 20, probAway: 15, analysis: "الطواحين الهولندية تمتلك أفضلية واضحة في تدوير الكرة والاستحواذ الإيجابي، بينما تعاني السويد من غيابات مؤثرة في الخطوط الأمامية تصعّب عليها مهمة الاختراق.", market1: "فوز هولندا المباشر (1)", market2: "إجمالي أهداف هولندا فوق 1.5", correctScore: "النتيجة المقترحة: 2 - 0 لصالح الطواحين", corners: "أكثر من 9.5 ركنية", cards: "أقل من 3.5 بطاقات", gg: "❌ لا" },
+            { id: 5, type: "free", home: "الإكوادور", away: "كوراساو", time: "01:00 صباحاً", probHome: 80, probDraw: 15, probAway: 5, analysis: "فوارق فنية واضحة وشاسعة لصالح الإكوادور الذي يمتلك اللياقة البدنية والسرعة العالية في المرتدات أمام دفاع متواضع جداً لكوراساو.", market1: "فوز الإكوادور بفارق هدفين (Handicap -1.5)", market2: "الإكوادور تسجل في كلا الشوطين", correctScore: "النتيجة المقترحة: 3 - 0 نظيفة", corners: "أكثر من 8.5 ركنية للإكوادور", cards: "أقل من 3.5 بطاقات", gg: "❌ لا" },
+            { id: 6, type: "free", home: "اوروجواي", away: "الرأس الأخضر", time: "11:00 مساءً", probHome: 75, probDraw: 17, probAway: 8, analysis: "السيليستي يفرض أسلوبه البدني المعتاد في ملعبه، معتمدين على الكرات الثابتة والضغط العالي لاستغلال الأخطاء الفردية لدفاع الرأس الأخضر.", market1: "فوز اوروجواي المباشر (1)", market2: "إجمالي أهداف المباراة فوق 1.5", correctScore: "النتيجة المقترحة: 2 - 0 أو 3 - 1", corners: "أكثر من 9.5 ركنية لصالح السيليستي", cards: "أكثر من 3.5 بطاقات بدنية", gg: "❌ لا" },
+            { id: 7, type: "free", home: "نيوزيلندا", away: "مصر", time: "02:00 صباحاً", probHome: 20, probDraw: 35, probAway: 45, analysis: "الفراعنة يتفوقون في الخبرة الدولية والحلول الفردية السريعة في الخط الأمامي، في حين تكتفي نيوزيلندا بالاعتماد على الكرات الطويلة العشوائية غير المجدية.", market1: "فوز أو تعادل الفراعنة (X2)", market2: "إجمالي أهداف مصر فوق 1.5", correctScore: "النتيجة المقترحة: 1 - 2 لصالح مصر", corners: "أقل من 9.5 ركنية", cards: "أكثر من 3.5 بطاقات حماسية", gg: "✅ نعم" },
+            { id: 8, type: "free", home: "البوسنة والهرسك", away: "قطر", time: "08:00 مساءً", probHome: 40, probDraw: 35, probAway: 25, analysis: "مباراة متكافئة من حيث الحذر الفني والتقارب في السيطرة على وسط الملعب، مما يرجح خروج اللقاء بنتيجة متوازنة وقليلة الأهداف.", market1: "فوز أو تعادل البوسنة (1X)", market2: "إجمالي أهداف المباراة تحت 2.5", correctScore: "النتيجة المقترحة: 1 - 1 تعادل إيجابي أو 1 - 0 للبوسنة", corners: "أقل من 9.5 ركنية تكتيكية مغلقة", cards: "أكثر من 3.5 بطاقات حماسية", gg: "✅ نعم" },
+
+            // 👑 16 مباراة VIP (القمم والمباريات القوية من قائمتك الأصلية لزيادة الإقناع والاشتراكات)
+            { id: 9, type: "vip", home: "اسكتلندا", away: "المغرب", time: "11:00 مساءً", probHome: 20, probDraw: 30, probAway: 50, analysis: "🔥 تقرير الرادار الفني: أسود الأطلس يدخلون بجاهزية تكتيكية قصوى وسيطرة متوقعة على وسط الميدان بنسبة 62%. اسكتلندا تعاني من غياب ظهيرها الأيسر الأساسي (بداعي الإصابة) مما يجعل رواقها الأيمن مستهدفاً كلياً للاختراقات المهارية السريعة للمغرب وحسم التذاكر.", market1: "💥 فوز المغرب المباشر (2) - ثقة مدمرة", market2: "🔥 المغرب هنديكاب (0)", correctScore: "👑 النتيجة الدقيقة: 0 - 1 أو 1 - 2 للمغرب", corners: "🚀 أكثر من 9.5 ركنية", cards: "🟨 أكثر من 3.5 بطاقات ثنائية عنيفة", gg: "✅ نعم" },
+            { id: 10, type: "vip", home: "البرازيل", away: "هايتي", time: "01:30 صباحاً", probHome: 90, probDraw: 8, probAway: 2, analysis: "🔥 تقرير الرادار الفني: فوارق تاريخية وفنية مدمرة لصالح السامبا. خوارزميتنا ترصد ضغطاً عاليًا كاسحاً (High Pressing) من الدقيقة الأولى مع استغلال ضعف اللياقة الكلي للاعبي هايتي، مما يضمن مهرجاناً تهديفياً محققاً في كلا الشوطين.", market1: "فوز البرازيل الشوط الأول / كامل اللقاء", market2: "إجمالي الأهداف فوق 3.5 أهداف", correctScore: "👑 النتيجة الدقيقة الصارمة: 4 - 0 أو 5 - 0", corners: "أكثر من 10.5 ركنية هجوم برازيلي", cards: "أقل من 2.5 بطاقات", gg: "❌ لا" },
+            { id: 11, type: "vip", home: "ألمانيا", away: "ساحل العاج", time: "09:00 مساءً", probHome: 70, probDraw: 20, probAway: 10, analysis: "🔥 تقرير الرادار الفني: الماكينات الألمانية على أرضها تطبق خطة تدوير سريعة جداً. ساحل العاج يعاني من ثغرات واضحة في عمق الدفاع عند مواجهة الكرات العرضية الأرضية، ما يمنح الأفضلية المطلقة لهجوم ألمانيا الساحق لحسم اللقاء بفارق مريح.", market1: "💥 فوز ألمانيا المباشر (1)", market2: "🔥 إجمالي أهداف اللقاء فوق 2.5", correctScore: "👑 النتيجة الدقيقة: 3 - 1 لألمانيا", corners: "🚀 أكثر من 9.5 ركنية ضغط متواصل", cards: "🟨 أقل من 4.5 بطاقات", gg: "✅ نعم" },
+            { id: 12, type: "vip", home: "تونس", away: "اليابان", time: "05:00 صباحاً", probHome: 25, probDraw: 30, probAway: 45, analysis: "🔥 تقرير الرادار الفني: قمة تكتيكية صارمة. الساموراي الياباني يعتمد على سرعة التحولات والارتداد الخاطف، بينما يجيد نسور قرطاج التكتل الدفاعي المحكم وامتصاص الاندفاع الهجومي. اللقاء يسير بحذر شديد وأهداف ضئيلة جداً بالمليمتر.", market1: "💥 فوز أو تعادل اليابان (X2)", market2: "🔥 إجمالي أهداف اللقاء تحت 2.5 أهداف", correctScore: "👑 النتيجة الدقيقة: 0 - 1 أو 1 - 1 قمة تكتيكية", corners: "🚀 أقل من 9.5 ركنية متبادلة", cards: "🟨 أكثر من 3.5 بطاقات", gg: "❌ لا" },
+            { id: 13, type: "vip", home: "إسبانيا", away: "المملكة العربية السعودية", time: "05:00 مساءً", probHome: 75, probDraw: 18, probAway: 7, analysis: "🔥 تقرير الرادار الفني: الماتادور الإسباني يتميز بنسبة استحواذ خانقة تفوق 68%. الأخضر السعودي سيلعب بتنظيم دفاعي متأخر يعتمد على الهجمات المرتدة، لكن الضغط الإسباني المستمر والحلول الفردية العالية ستحسم اللقاء مبكراً.", market1: "💥 فوز إسبانيا المباشر مع الشوط الأول", market2: "🔥 إجمالي أهداف المباراة فوق 2.5 أهداف", correctScore: "👑 النتيجة الدقيقة: 3 - 0 أو 3 - 1 لإسبانيا", corners: "🚀 أكثر من 10.5 ركنية طوفان إسباني", cards: "🟨 أقل من 3.5 بطاقات صفراء", gg: "✅ نعم" },
+            { id: 14, type: "vip", home: "بلجيكا", away: "إيران", time: "08:00 مساءً", probHome: 68, probDraw: 22, probAway: 10, analysis: "🔥 تقرير الرادار الفني: الشياطين الحمر يمتلكون خط وسط قوي قادر على اختراق الجدار الدفاعي المتوقع لإيران. المنتخب الإيراني يفتقد لأهم عناصره الهجومية لداعي الإيقاف، مما يجعله غير قادر على تشكيل خطورة مرتدة حقيقية.", market1: "💥 فوز بلجيكا المباشر (1)", market2: "🔥 بلجيكا تسجل أكثر من 1.5 أهداف", correctScore: "👑 النتيجة الدقيقة: 2 - 0 نظيفة للشياطين الحمر", corners: "🚀 أكثر من 9.5 ركنية لصالح بلجيكا", cards: "🟨 أقل من 4.5 بطاقات", gg: "❌ لا" },
+            { id: 15, type: "vip", home: "الأرجنتين", away: "النمسا", time: "06:00 مساءً", probHome: 72, probDraw: 18, probAway: 10, analysis: "🔥 تقرير الرادار الفني: التانغو الأرجنتيني يدخل بكامل النجوم وبمعنويات مرتفعة جداً. أسلوب النمسا القائم على الضغط العالي سيترك مساحات قاتلة بالخلف، وهي بيئة مثالية لمهاجمي الأرجنتين لإنهاء اللقاء بنتيجة حاسمة.", market1: "💥 فوز الأرجنتين المباشر (1)", market2: "🔥 الأرجنتين تسجل في الشوط الثاني بقوة", correctScore: "👑 النتيجة الدقيقة: 2 - 0 أو 3 - 0 للتانغو", corners: "🚀 أكثر من 9.5 ركنية", cards: "🟨 أقل من 3.5 بطاقات صفراء", gg: "❌ لا" },
+            { id: 16, type: "vip", home: "فرنسا", away: "العراق", time: "10:00 مساءً", probHome: 82, probDraw: 13, probAway: 5, analysis: "🔥 تقرير الرادار الفني: فوارق فنية واضحة في الفرديات والسرعة. الديوك الفرنسية ستعتمد على الأطراف لضرب التكتل الدفاعي المتوقع لأسود الرافدين. الأرقام ترشح فوزاً فرنسياً عريضاً ومريحاً وتفكيك كامل للخطوط.", market1: "💥 فوز فرنسا هنديكاب -1.5 (فارق هدفين فما فوق)", market2: "🔥 مجموع أهداف اللقاء فوق 2.5", correctScore: "👑 النتيجة الدقيقة: 3 - 0 أو 4 - 1 تدمير هجومي", corners: "🚀 أكثر من 10.5 ركنية فرنسية", cards: "🟨 أقل من 3.5 بطاقات", gg: "✅ نعم" },
+            { id: 17, type: "vip", home: "النرويج", away: "السنغال", time: "01:00 صباحاً", probHome: 40, probDraw: 30, probAway: 30, analysis: "🔥 تقرير الرادار الفني: مواجهة قوية وبدنية للغاية بين القوة الأوروبية والصلابة الأفريقية. النرويج بوجود هالاند ستشكل خطراً دائماً في صندوق العمليات، بينما تمتلك السنغال سرعات مرتدة تضمن تسجيل الطرفين بالتأكيد.", market1: "💥 فوز أو تعادل النرويج (1X) بقيادة هالاند", market2: "🔥 كلا الفريقين يسجل (GG نعم)", correctScore: "👑 النتيجة الدقيقة: 2 - 1 أو 1 - 1 صراع قوي", corners: "🚀 أكثر من 8.5 ركنية متبادلة", cards: "🟨 أكثر من 4.5 بطاقات اندفاع أفريقي أوروبي", gg: "✅ نعم" },
+            { id: 18, type: "vip", home: "الأردن", away: "الجزائر", time: "04:00 صباحاً", probHome: 15, probDraw: 25, probAway: 60, analysis: "🔥 تقرير الرادار الفني: محاربو الصحراء في أفضل حالاتهم الفنية والتكتيكية وبصفوف مكتملة تماماً. منتخب الأردن سيعاني بدنياً في الشوط الثاني لمجاراة النسق العالي والضغط الساحق الذي يفرضه وسط الميدان الجزائري المتميز.", market1: "💥 فوز الجزائر المباشر (2) لمصلحة محاربي الصحراء", market2: "🔥 إجمالي أهداف الجزائر فوق 1.5 أهداف", correctScore: "👑 النتيجة الدقيقة الثابتة: 0 - 2 أو 1 - 3 للجزائر", corners: "🚀 أكثر من 9.5 ركنية ضغط جزائري ساحق", cards: "🟨 أكثر من 3.5 بطاقات حماسية عربية", gg: "✅ نعم" },
+            { id: 19, type: "vip", home: "البرتغال", away: "أوزبكستان", time: "06:00 مساءً", probHome: 80, probDraw: 15, probAway: 5, analysis: "🔥 تقرير الرادار الفني: ترسانة هجوم البرتغال قادرة على تفكيك أي تكتل. الحسابات الرقمية تؤكد سيطرة مطلقة على الكرة في ملعب الخصم مع اعتماد البرتغال على التسديد من خارج منطقة الجزاء لكسر دفاع أوزبكستان الصامد تكتيكياً.", market1: "💥 فوز البرتغال الشوط الأول واللقاء كاملاً", market2: "🔥 إجمالي أهداف المباراة فوق 2.5 أهداف تفكيك دفاعي", correctScore: "👑 النتيجة الدقيقة: 3 - 0 أو 4 - 0 استعراض برتغالي", corners: "🚀 أكثر من 10.5 ركنية حصار برتغالي كامل", cards: "🟨 أقل من 3.5 بطاقات تكتيكية هادئة", gg: "❌ لا" },
+            { id: 20, type: "vip", home: "إنجلترا", away: "غانا", time: "09:00 مساءً", probHome: 75, probDraw: 17, probAway: 8, analysis: "🔥 تقرير الرادار الفني: الأسود الثلاثة في معقلهم ويمتلكون أفضلية العرضيات المتقنة والكرات الثابتة الفتاكة. النجوم السوداء لغانا يعانون من عدم انضباط تكتيكي في التمركز الدفاعي العرضي مما يكلفهم استقبال أهداف محققة.", market1: "💥 فوز إنجلترا المباشر (1) هجوم ناري", market2: "🔥 إنجلترا تسجل في كلا الشوطين (نعم)", correctScore: "👑 النتيجة الدقيقة: 3 - 1 أو 2 - 0 فوز مريح للاسود", corners: "🚀 أكثر من 9.5 ركنية عرضيات إنجليزية متواصلة", cards: "🟨 أقل من 4.5 بطاقات", gg: "✅ نعم" },
+            { id: 21, type: "vip", home: "بنما", away: "كرواتيا", time: "12:00 صباحاً", probHome: 10, probDraw: 25, probAway: 65, analysis: "🔥 تقرير الرادار الفني: كرواتيا تمتلك وسط ميدان عالمي يجيد خنق اللعب والتحكم الكامل بريتم المواجهة (Tempo Control). بنما ستجد صعوبة بالغة في الخروج بالكرة مما يجعل الدفاع تحت ضغط مستمر طوال الدقائق.", market1: "💥 فوز كرواتيا المباشر (2) سيطرة على الوسط", market2: "🔥 مجموع أهداف اللقاء فوق 1.5 أهداف", correctScore: "👑 النتيجة المتوقعة: 0 - 2 لصالح كرواتيا الكاشفة", corners: "🚀 أكثر من 8.5 ركنية لكرواتيا", cards: "🟨 أقل من 3.5 بطاقات تكتيكية", gg: "❌ لا" },
+            { id: 22, type: "vip", home: "كولومبيا", away: "جمهورية الكونغو الديمقراطية", time: "03:00 صباحاً", probHome: 70, probDraw: 20, probAway: 10, analysis: "🔥 تقرير الرادار الفني: القوة اللاتينية لكولومبيا على أرضها شرسة جداً خصوصاً في الارتداد الهجومي السريع. منتخب الكونغو يعاني من بطء في التغطية العكسية للاعبي الأطراف، مما يمهد لاختراقات سهلة وأهداف مؤكدة.", market1: "💥 فوز كولومبيا المباشر (1) قوة لاتينية", market2: "🔥 إجمالي أهداف كولومبيا فوق 1.5 هدف فردي", correctScore: "👑 النتيجة المتوقعة: 2 - 0 أو 3 - 1 لكولومبيا", corners: "🚀 أكثر من 9.5 ركنية طوفان العرضيات", cards: "🟨 أكثر من 4.5 بطاقات صراع بدني قوي", gg: "❌ لا" },
+            { id: 23, type: "vip", home: "سويسرا", away: "كندا", time: "08:00 مساءً", probHome: 50, probDraw: 30, probAway: 20, analysis: "🔥 تقرير الرادار الفني: سويسرا منظمة جداً تكتيكياً وتجيد اللعب تحت الضغط العالي. منتخب كندا يعتمد كلياً على السرعات الفردية، لكن الدفاع السويسري المتماسك والخبرة الأوروبية قادرة على تحجيم خطورتهم وخطف اللقاء.", market1: "💥 فوز سويسرا المباشر (1) للأرض والجمهور", market2: "🔥 إجمالي أهداف اللقاء فوق 1.5", correctScore: "👑 النتيجة المقترحة: 2 - 1 أو 1 - 0 سويسرية", corners: "🚀 أكثر من 9.5 ركنية متبادلة", cards: "🟨 أقل من 4.5 بطاقات هادئة", gg: "✅ نعم" },
+            { id: 24, type: "vip", home: "اسكتلندا", away: "البرازيل", time: "11:00 مساءً", probHome: 12, probDraw: 18, probAway: 70, analysis: "🔥 تقرير الرادار الفني: قمة نارية حقيقية. السامبا البرازيلية بمهاراتها الفردية الفتاكة قادرة على تفكيك التكتل الدفاعي البدني لاسكتلندا. الرادار يرصد أفضلية برازيلية مطلقة في عمق الصندوق ومعدل تسديد عالي.", market1: "💥 فوز السامبا البرازيلية المباشر (2)", market2: "🔥 إجمالي أهداف البرازيل فوق 1.5 أهداف فردية", correctScore: "👑 النتيجة المقترحة: 0 - 2 أو 1 - 3 سحر السامبا يضرب الرادار", corners: "🚀 أكثر من 9.5 ركنية هجوم برازيلي ضاغط", cards: "🟨 أقل من 3.5 بطاقات صفراء نظيفة", gg: "✅ نعم" }
+        ];
+
+        function renderMatches() {
+            const container = document.getElementById('all-matches-container');
+            container.innerHTML = '';
+
+            allMatches.forEach(match => {
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                card.id = `match-${match.id}`;
+
+                const badge = match.type === "vip" ? '<span class="vip-badge">👑 SUPER VIP</span>' : '<span class="free-badge">مجاني</span>';
+
+                card.innerHTML = `
+                    <div class="match-clickable-header" onclick="toggleMatchCollapse(${match.id}, '${match.type}')">
+                        <div class="match-teams">
+                            <span>⚽ ${match.home} × ${match.away}</span>
+                            ${badge}
+                        </div>
+                        <span class="time-badge">⏱️ ${match.time}</span>
+                    </div>
+                    <div class="match-details-content">
+                        <div class="markets-grid">
+                            <div class="market-item analysis-box"><span class="market-title" style="color:var(--primary-blue); font-weight:bold;">🔍 التقرير والتحليل التكتيكي الحصري (مقنع واحترافي):</span><span class="market-value" style="color:#e5e7eb; font-weight:normal; font-size:0.85rem; line-height:1.5;">${match.analysis}</span></div>
+                            <div class="probability-container">
+                                <span class="prob-title">📊 دقة حسابات الرادار ونسب الفوز المئوية الذكية:</span>
+                                <div class="prob-bar-wrapper">
+                                    <div class="prob-home" style="width: ${match.probHome}%">${match.probHome}%</div>
+                                    <div class="prob-draw" style="width: ${match.probDraw}%">تعادل</div>
+                                    <div class="prob-away" style="width: ${match.probAway}%">${match.probAway}%</div>
+                                </div>
+                            </div>
+                            <div class="market-item"><span class="market-title">🛑 التوقع الأساسي ذو النسبة الأعلى والمنفردة:</span><span class="market-value">${match.market1}</span></div>
+                            <div class="market-item"><span class="market-title">🎯 التوقع الثانوي المركب عالي القيمة والذكاء:</span><span class="market-value">${match.market2}</span></div>
+                            <div class="market-item"><span class="market-title">🚩 كاشف الركنيات الإجمالية والتفصيلية:</span><span class="market-value">${match.corners}</span></div>
+                            <div class="market-item"><span class="market-title">🟨 كاشف الإنذارات والبطاقات المتوقعة بدقة:</span><span class="market-value">${match.cards}</span></div>
+                            <div class="market-item"><span class="market-title">⚽ خيار التسجيل المتبادل لكلا الشباك (GG):</span><span class="market-value">${match.gg}</span></div>
+                            <div class="market-item score-box"><span class="market-title">💎 النتيجة الدقيقة المستهدفة بالمليمتر:</span><span class="market-value" style="color:var(--vip-gold); font-size:1.05rem; text-shadow:0 0 8px rgba(251,191,36,0.3);">${match.correctScore}</span></div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleMatchCollapse(matchId, type) {
+            if (type === "vip" && !isGlobalVipUnlocked) {
+                openVipModal();
+                return;
+            }
+
+            const targetCard = document.getElementById(`match-${matchId}`);
+            const isActive = targetCard.classList.contains('active');
+
+            document.querySelectorAll('.match-card').forEach(card => card.classList.remove('active'));
+
+            if (!isActive) {
+                targetCard.classList.add('active');
+            }
+        }
+
+        function openVipModal() { document.getElementById('vipModal').style.display = 'flex'; }
+        function closeVipModal() { document.getElementById('vipModal').style.display = 'none'; }
+
+        function checkActivationCode() {
+            const inputCode = document.getElementById('keyCode').value.trim();
+            const statusMsg = document.getElementById('statusMsg');
+            let packageType = "";
+
+            if (VIP_CODES.day.includes(inputCode)) packageType = "يومي 📅";
+            else if (VIP_CODES.week.includes(inputCode)) packageType = "أسبوعي ⚡";
+            else if (VIP_CODES.month.includes(inputCode)) packageType = "شهري 🔥";
+            else if (VIP_CODES.year.includes(inputCode)) packageType = "سنوي 👑";
+
+            if (packageType !== "") {
+                statusMsg.style.color = "var(--green-success)";
+                statusMsg.innerText = `✅ تم التفعيل بنجاح! باقة الاشتراك: [ ${packageType} ] - اضغط الآن على مباريات الـ VIP لمشاهدة نتائجها الدقيقة فوراً.`;
+                isGlobalVipUnlocked = true;
+                document.getElementById('keyCode').disabled = true;
+                document.querySelector('.activation-btn').disabled = true;
+            } else {
+                statusMsg.style.color = "var(--live-red)";
+                statusMsg.innerText = "❌ كود التفعيل خاطئ أو منتهي الصلاحية! يرجى التواصل لطلب كود السوبر الجديد.";
+                openVipModal();
+            }
+        }
+
+        window.onload = function() {
+            renderMatches();
+            window.onclick = function(event) {
+                let modal = document.getElementById('vipModal');
+                if (event.target == modal) { modal.style.display = "none"; }
+            }
+        }
+    </script>
+</body>
+</html>
